@@ -1,0 +1,321 @@
+[data-bb-plugin="muse-commander"],
+.mc-page {
+  --mc-card: var(--pk-card, var(--card));
+  --mc-well: var(--pk-well, color-mix(in oklab, var(--muted) 45%, var(--card)));
+  --mc-outline: var(--pk-outline, var(--input));
+  --mc-hairline: var(--pk-hairline, var(--border));
+  --mc-accent: var(--pk-accent-gradient, linear-gradient(var(--primary), var(--primary)));
+  --mc-on-accent: var(--pk-on-accent, var(--primary-foreground));
+  --mc-ok: var(--pk-success, var(--success));
+  --mc-ok-text: var(--pk-success-text, var(--success));
+  --mc-warn: var(--pk-warning, var(--warning));
+  --mc-warn-text: var(--pk-warning-text, var(--warning));
+  --mc-err: var(--pk-danger-text, var(--destructive));
+}
+
+.mc-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mc-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mc-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.mc-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.mc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mc-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.mc-stat {
+  border: 1px solid var(--mc-hairline);
+  border-radius: 12px;
+  background-color: var(--mc-card);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mc-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+
+.mc-stat-value {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.mc-card {
+  border: 1px solid var(--mc-hairline);
+  border-radius: 14px;
+  background-color: var(--mc-card);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mc-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.mc-accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.mc-account-tile {
+  border: 1px solid var(--mc-hairline);
+  border-radius: 12px;
+  background-color: var(--mc-well);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mc-tile-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mc-tile-name {
+  font-size: 13px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-tile-id {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-tile-detail {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.mc-tile-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--mc-hairline);
+}
+
+.mc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mc-pill-ok {
+  background-color: color-mix(in oklab, var(--mc-ok) 15%, transparent);
+  color: var(--mc-ok-text);
+}
+
+.mc-pill-warn {
+  background-color: color-mix(in oklab, var(--mc-warn) 16%, transparent);
+  color: var(--mc-warn-text);
+}
+
+.mc-pill-err {
+  background-color: color-mix(in oklab, var(--mc-err) 15%, transparent);
+  color: var(--mc-err);
+}
+
+.mc-pill-muted {
+  background-color: color-mix(in oklab, var(--foreground) 9%, transparent);
+  color: var(--muted-foreground);
+}
+
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--mc-outline);
+  border-radius: 8px;
+  background-color: var(--mc-card);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mc-btn-sm {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.mc-btn-primary {
+  border-color: transparent;
+  background-color: var(--primary);
+  background-image: var(--mc-accent);
+  color: var(--mc-on-accent);
+}
+
+.mc-btn-danger {
+  border-color: color-mix(in oklab, var(--mc-err) 35%, var(--mc-outline));
+  color: var(--mc-err);
+}
+
+.mc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mc-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  background-color: var(--mc-well);
+  border: 1px solid var(--mc-hairline);
+  border-radius: 8px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.mc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.mc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mc-field label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.mc-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid var(--mc-outline);
+  border-radius: 8px;
+  background-color: var(--mc-card);
+  color: var(--foreground);
+  font-size: 13px;
+}
+
+.mc-error {
+  border: 1px solid color-mix(in oklab, var(--mc-err) 40%, var(--mc-hairline));
+  background-color: color-mix(in oklab, var(--mc-err) 10%, transparent);
+  color: var(--mc-err);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.mc-notice {
+  border: 1px solid color-mix(in oklab, var(--mc-ok) 35%, var(--mc-hairline));
+  background-color: color-mix(in oklab, var(--mc-ok) 10%, transparent);
+  color: var(--mc-ok-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.mc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.mc-table th,
+.mc-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--mc-hairline);
+}
+
+.mc-table th {
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.mc-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
