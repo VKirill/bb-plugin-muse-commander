@@ -90,9 +90,15 @@ function buildCookieHeader(cookies: StoredCookie[], targetUrl: string): string {
   for (const c of cookies) {
     if (!c.name || c.value == null) continue;
     if (typeof c.expires === "number" && c.expires > 0 && c.expires < now) continue;
-    const domain = String(c.domain ?? "").replace(/^\./, "").toLowerCase();
-    if (domain && host !== domain && !host.endsWith(`.${domain}`)) continue;
-    if (c.path && !u.pathname.startsWith(c.path)) continue;
+    if (c.secure && u.protocol !== "https:") continue;
+    const rawDomain = String(c.domain ?? "").toLowerCase();
+    const domain = rawDomain.replace(/^\./, "");
+    if (!domain) continue;
+    const domainOk = host === domain || (rawDomain.startsWith(".") && host.endsWith(`.${domain}`));
+    if (!domainOk) continue;
+    const p = c.path || "/";
+    const pathOk = u.pathname === p || (p.endsWith("/") ? u.pathname.startsWith(p) : u.pathname.startsWith(`${p}/`) || u.pathname.startsWith(p));
+    if (!pathOk) continue;
     pairs.push(`${c.name}=${c.value}`);
   }
   return pairs.join("; ");
@@ -222,11 +228,15 @@ function parseBootstrapFromHtml(html: string): Partial<BootstrapContext> & { bac
   if (!html) return null;
   const chunks = flightChunks(html);
   const text = chunks.length > 0 ? chunks.join("\n") : String(html).replace(/\\"/g, '"');
-  const candidates = [
+  const rawCandidates = [
     ...objectsContaining(text, '"authToken"'),
     ...objectsContaining(text, '"auth_token"'),
     ...objectsContaining(text, '"cvmMigrationInventorySnapshot"'),
   ];
+  const withAuth = rawCandidates.filter((obj) => pick(obj, "authToken", "auth_token"));
+  const withBoth = withAuth.filter((obj) => pick(obj, "gatewayUrl", "gateway_url"));
+  const withGateway = rawCandidates.filter((obj) => pick(obj, "gatewayUrl", "gateway_url"));
+  const candidates = [...new Set([...withBoth, ...withAuth, ...withGateway, ...rawCandidates])];
   for (const ctx of candidates) {
     const inv = ctx.cvmMigrationInventorySnapshot as { vms?: Array<Record<string, unknown>> } | undefined;
     const vms = Array.isArray(inv?.vms) ? inv.vms : [];
@@ -277,6 +287,9 @@ async function bootstrapMuse(cookies: StoredCookie[], timeoutMs = 15_000): Promi
     Origin: MUSE_ORIGIN,
     Referer: `${MUSE_ORIGIN}/`,
     "User-Agent": CHROME_UA,
+    "sec-fetch-site": "same-origin",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-dest": "empty",
     "x-app-id": APP_ID,
     ...(cookie ? { Cookie: cookie } : {}),
   };

@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-muse-commander",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rust MCP + REST + OAuth 2.1 gateway plugin for BB — connect Meta Muse custom connectors across multiple accounts via Tailscale Funnel.",
   "license": "MIT",
   "type": "module",
